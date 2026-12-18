@@ -1,4 +1,4 @@
-// page.tsx — Fable 5 Multi-Workspace Intelligence Terminal (F1-F8 tabs, Ctrl+K command palette, Shift+K cascading kill switch). Dependencies: React, Next.js.
+// page.tsx — Fable 5 Multi-Workspace Intelligence Terminal (F1-F9 tabs, Ctrl+K command palette, Shift+K cascading kill switch). Dependencies: React, Next.js.
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
@@ -9,10 +9,11 @@ import { MarketsWorkspace } from '../components/MarketsWorkspace';
 import { Mt5McpNotesWorkspace } from '../components/Mt5McpNotesWorkspace';
 import { OverviewWorkspace, type StatusSummary } from '../components/OverviewWorkspace';
 import { PaperActionWorkspace } from '../components/PaperActionWorkspace';
+import { TradeManager } from '../components/TradeManager';
 import { RiskWorkspace } from '../components/RiskWorkspace';
 import { ScreenerWorkspace } from '../components/ScreenerWorkspace';
 
-type TabId = 'f1' | 'f2' | 'f3' | 'f4' | 'f5' | 'f6' | 'f7' | 'f8';
+type TabId = 'f1' | 'f2' | 'f3' | 'f4' | 'f5' | 'f6' | 'f7' | 'f8' | 'f9';
 
 const WORKSPACES: { id: TabId; fkey: string; label: string }[] = [
   { id: 'f1', fkey: 'F1', label: 'Overview & Sources' },
@@ -23,6 +24,7 @@ const WORKSPACES: { id: TabId; fkey: string; label: string }[] = [
   { id: 'f6', fkey: 'F6', label: 'Risk Core & Safety' },
   { id: 'f7', fkey: 'F7', label: 'FinBERT & Copilot' },
   { id: 'f8', fkey: 'F8', label: 'MT5 / EA Audit / MCP' },
+  { id: 'f9', fkey: 'F9', label: 'Trade Manager' },
 ];
 
 export default function TerminalPage() {
@@ -107,6 +109,7 @@ export default function TerminalPage() {
         F6: 'f6',
         F7: 'f7',
         F8: 'f8',
+        F9: 'f9',
       };
       if (fMap[e.key]) {
         e.preventDefault();
@@ -247,6 +250,7 @@ export default function TerminalPage() {
           />
         )}
         {activeTab === 'f4' && <BacktestWorkspace initialSymbol={focusSymbol} eaHint={eaBacktestHint} onNotify={notify} />}
+        {activeTab === 'f9' && <TradeManager initialSymbol={focusSymbol} />}
         {activeTab === 'f5' && (
           <PaperActionWorkspace initialSymbol={focusSymbol} onNotify={notify} onStatusChanged={refreshStatus} />
         )}
